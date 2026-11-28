@@ -292,13 +292,7 @@ def tangent_space_variance(
     :func:`karcher_mean_iteration` : Compute the Karcher mean.
     """
     diff = X_tangent - mean_tangent
-    variance = (
-        torch.norm(diff, p="fro", dim=(-2, -1), keepdim=True)
-        .square()
-        .mean(dim=0, keepdim=True)
-        .squeeze(-1)
-    )
-    return variance
+    return torch.norm(diff, p="fro", dim=(-2, -1)).square().mean()
 
 
 def spd_cholesky_congruence(
