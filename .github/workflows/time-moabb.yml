@@ -1,0 +1,28 @@
+name: Time MOABB benchmark
+
+on:
+  push:
+    branches: [timing/moabb]
+
+jobs:
+  time-moabb:
+    runs-on: ubuntu-latest
+    env:
+      UV_TORCH_BACKEND: cpu
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.11"
+          activate-environment: true
+      - run: uv pip install -e '.[docs,brain]'
+      - name: Run and time the benchmark
+        env:
+          MNE_DATA: ${{ runner.temp }}/mne_data
+        run: |
+          mkdir -p "$MNE_DATA"
+          sphinx-build -b html \
+            -D 'sphinx_gallery_conf.filename_pattern=/moabb_hydra_benchmark\.py$' \
+            docs/source docs/build/html
+          grep -F 'Total running time of the script:' \
+            docs/build/html/generated/auto_examples/applied_examples/moabb_hydra_benchmark.html
