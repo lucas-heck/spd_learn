@@ -26,3 +26,5 @@ jobs:
             docs/source docs/build/html
           grep -F 'Total running time of the script:' \
             docs/build/html/generated/auto_examples/applied_examples/moabb_hydra_benchmark.html
+          grep -A 8 -E '^[[:space:]]*Benchmark Results Summary[[:space:]]*$' \
+            docs/source/generated/auto_examples/applied_examples/moabb_hydra_benchmark.rst
